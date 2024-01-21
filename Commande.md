@@ -9,10 +9,11 @@ DJKeyboard()
 - Cette commande doit contenir des arguments pour fonctionner 
 
 ```
-DJKeyboard(arg1,arg2)
+DJKeyboard(arg1,arg2,arg3)
 
 -- arg1 = window that when i press Done , he will just go the this window
 -- arg2 = define that the keyboard will appear or disepear
+-- arg3 = when we press done on the keyboard ,he will execute the function
 ```
  - Voici un code example vous pouvez l'utliser 
 
@@ -24,18 +25,22 @@ function run()
     local windowHI = gui1.window("Welcome")
 
     local button11 = gui1.button(windowHI, 50,50,250,250)
-    --button:setText("WELOCME TO NEGA APP")
+    
 
     gui1.setWindow(windowHI)
     -- define the value of the output 
     local OUT = ""
+    
 
-    -- PASTE THE PLUGIN BEFORE THE CODE ( NOT THE UI )
-
-    function DJKeyboard(windowPrece,shHide)
+    
+    function DJKeyboard(windowPrece,shHide,valueDONEKEYBOARD)
         local gui = require('paxolib')
         local default = ""
         local LIVEtext = false
+        local specialKeys = "yes"
+
+        function LIVEtext_LABEL()  end
+        
     
         
         -- shHide = SHOW / HIDE
@@ -72,36 +77,38 @@ function run()
         
             -- LINE 2 || 335
         
-            local b_1 = gui.label(KEYBOARD, 0, 45, 30, 40)
-            local b_2 = gui.label(KEYBOARD, 30, 45, 30, 40)
-            local b_3 = gui.label(KEYBOARD, 60, 45, 30, 40)
-            local b_4 = gui.label(KEYBOARD, 90, 45, 30, 40)
-            local b_5 = gui.label(KEYBOARD, 120, 45, 30, 40)
-            local b_6 = gui.label(KEYBOARD, 150, 45, 30, 40)
-            local b_7 = gui.label(KEYBOARD, 185, 45, 30, 40)
-            local b_8 = gui.label(KEYBOARD, 220, 45, 30, 40)
-            local b_9 = gui.label(KEYBOARD, 250, 45, 30, 40)
-            local b_10 = gui.label(KEYBOARD, 280, 45, 30, 40)
+            local b_1 = gui.label(KEYBOARD, 0, 40, 30, 40)
+            local b_2 = gui.label(KEYBOARD, 30, 40, 30, 40)
+            local b_3 = gui.label(KEYBOARD, 60, 40, 30, 40)
+            local b_4 = gui.label(KEYBOARD, 90, 40, 30, 40)
+            local b_5 = gui.label(KEYBOARD, 120, 40, 30, 40)
+            local b_6 = gui.label(KEYBOARD, 150, 40, 30, 40)
+            local b_7 = gui.label(KEYBOARD, 185, 40, 30, 40)
+            local b_8 = gui.label(KEYBOARD, 220, 40, 30, 40)
+            local b_9 = gui.label(KEYBOARD, 250, 40, 30, 40)
+            local b_10 = gui.label(KEYBOARD, 280, 40, 30, 40)
         
             -- LINE 3 || 380
         
-            local c_maj = gui.label(KEYBOARD, 0, 90, 50, 40)
-            local c_2 = gui.label(KEYBOARD, 50, 90, 30, 40)
-            local c_3 = gui.label(KEYBOARD, 90, 90, 30, 40)
-            local c_4 = gui.label(KEYBOARD, 125, 90, 30, 40)
-            local c_5 = gui.label(KEYBOARD, 160, 90, 30, 40)
-            local c_6 = gui.label(KEYBOARD, 195, 90, 30, 40)
-            local c_7 = gui.label(KEYBOARD, 230, 90, 30, 40)
-            local c_del = gui.label(KEYBOARD, 265, 90, 45, 40)
+            local c_maj = gui.label(KEYBOARD, 0, 80, 50, 40)
+            local c_2 = gui.label(KEYBOARD, 50, 80, 30, 40)
+            local c_3 = gui.label(KEYBOARD, 90, 80, 30, 40)
+            local c_4 = gui.label(KEYBOARD, 125, 80, 30, 40)
+            local c_5 = gui.label(KEYBOARD, 160, 80, 30, 40)
+            local c_6 = gui.label(KEYBOARD, 195, 80, 30, 40)
+            local c_7 = gui.label(KEYBOARD, 230, 80, 30, 40)
+            local c_del = gui.image(KEYBOARD, "backspace.png", 265, 80, 45, 40)
             
             -- LINE 4 || 425
         
-            local d_spe = gui.label(KEYBOARD, 0, 135, 50, 40)
+            local d_spe = gui.label(KEYBOARD, 0, 130, 50, 40)
             local d_2 = gui.image(KEYBOARD, "lang.png", 55, 140, 25, 25)
-            local d_3 = gui.label(KEYBOARD, 90, 135, 135, 40)
-            local d_4 = gui.label(KEYBOARD, 230, 135, 30, 40)
-            local d_fin = gui.label(KEYBOARD, 265, 135, 45, 40)
-        
+            local d_3 = gui.image(KEYBOARD, "space.png", 90, 130, 135, 40)
+            local d_4 = gui.label(KEYBOARD, 230, 130, 30, 40)
+            local d_fin = gui.image(KEYBOARD, "enter.png", 265, 130, 45, 40)
+            
+            
+
             gui.setWindow(KEYBOARD)
             -- FINISH DEFINE BUTTONS KEYBOARD
             -- START CODING
@@ -138,23 +145,73 @@ function run()
             c_5:setText("b")
             c_6:setText("r")
             c_7:setText("d")
-            c_del:setText("=>")
+            --c_del:setText("=>")
             
-            d_fin:setFontSize(15)
+            --d_fin:setFontSize(15)
             d_spe:setFontSize(15)
         
-            d_3:setText("  space")
+            --d_3:setText("  space")
             --d_2:setText("'")
             d_4:setText(",")
-            d_fin:setText("==>")
+            --d_fin:setText("==>")
             d_spe:setText(":;!")
             
             -- Reading System 
             
             local AZQWER = ""
     
-            local function setKeysLOCAL(name,TYPE)
-    
+            local function setKeysLOCAL(name,TYPE,specialKey)
+                
+                if specialKey == "yes" then
+
+                    -- VALUE SPECIALKEYS
+                    
+                    -- CHANGE BUTTON DISPLAY
+                    a_1:setText("1")
+                    a_2:setText("2")
+                    a_3:setText("3")
+                    a_4:setText("4")
+                    a_5:setText("5")
+                    a_6:setText("6")
+                    a_7:setText("7")
+                    a_8:setText("8")
+                    a_9:setText("9")
+                    a_10:setText("0")
+                
+                    b_1:setText("'")
+                    b_2:setText("-")
+                    b_3:setText("/")
+                    b_4:setText("{")
+                    b_5:setText("}")
+                    b_6:setText("<")
+                    b_7:setText(">")
+                    b_8:setText(".")
+                    b_9:setText("&")
+                    b_10:setText("#")
+                
+                    c_maj:setFontSize(15)
+                
+                    c_maj:setText("@")
+                    c_2:setText("~")
+                    c_3:setText("(")
+                    c_4:setText(")")
+                    c_5:setText(":")
+                    c_6:setText(";")
+                    c_7:setText("_")
+                    --c_del:setText("<=")
+                    
+                    --d_fin:setFontSize(15)
+                    d_spe:setFontSize(15)
+                
+                    d_spe:setText("ABC")
+                    --d_3:setText(" SPACE")
+                    d_4:setText("?")
+                    --d_fin:setText("DONE")
+
+                else
+                    
+                end
+
                 if name == "AZERTY" then
     
                     AZQWER = "AZERTY"
@@ -191,15 +248,15 @@ function run()
                         c_5:setText("v")
                         c_6:setText("b")
                         c_7:setText("n")
-                        c_del:setText("<=")
+                        --c_del:setText("<=")
                         
-                        d_fin:setFontSize(15)
+                        --d_fin:setFontSize(15)
                         d_spe:setFontSize(15)
                     
                         d_spe:setText(";:!")
-                        d_3:setText(" SPACE")
+                        --d_3:setText(" SPACE")
                         d_4:setText(",")
-                        d_fin:setText("DONE")
+                        --d_fin:setText("DONE")
     
                     else
     
@@ -234,15 +291,15 @@ function run()
                         c_5:setText("V")
                         c_6:setText("B")
                         c_7:setText("N")
-                        c_del:setText("<=")
+                        --c_del:setText("<=")
                         
-                        d_fin:setFontSize(15)
+                        --d_fin:setFontSize(15)
                         d_spe:setFontSize(15)
                     
                         d_spe:setText("(-:")
-                        d_3:setText(" SPACE")
+                        --d_3:setText(" SPACE")
                         d_4:setText("'")
-                        d_fin:setText("DONE")
+                        --d_fin:setText("DONE")
     
                     end
                 end
@@ -283,15 +340,15 @@ function run()
                         c_5:setText("b")
                         c_6:setText("n")
                         c_7:setText("m")
-                        c_del:setText("<=")
+                        --c_del:setText("<=")
                         
-                        d_fin:setFontSize(15)
+                        --d_fin:setFontSize(15)
                         d_spe:setFontSize(15)
                     
                         d_spe:setText(";:!")
-                        d_3:setText(" SPACE")
+                        --d_3:setText(" SPACE")
                         d_4:setText(",")
-                        d_fin:setText("DONE")
+                        --d_fin:setText("DONE")
     
                     else
     
@@ -326,18 +383,20 @@ function run()
                         c_5:setText("B")
                         c_6:setText("N")
                         c_7:setText("M")
-                        c_del:setText("<=")
+                        --c_del:setText("<=")
                         
-                        d_fin:setFontSize(15)
+                        --d_fin:setFontSize(15)
                         d_spe:setFontSize(15)
                     
                         d_spe:setText(")-:")
-                        d_3:setText(" SPACE")
+                        --d_3:setText(" SPACE")
                         d_4:setText(",")
-                        d_fin:setText("DONE")
+                        --d_fin:setText("DONE")
     
                     end
                 end
+
+                
         
             end
             local typeMINMAJ = "MIN"
@@ -373,9 +432,9 @@ function run()
     
             
             if fileKeyDEFAULT == "AZERTY" then
-                setKeysLOCAL("AZERTY","MIN")
+                setKeysLOCAL("AZERTY","MIN","no")
             else
-                setKeysLOCAL("QWERTY","MIN")
+                setKeysLOCAL("QWERTY","MIN","no")
             end
         
             local function setKeyboard()
@@ -452,12 +511,21 @@ function run()
                         
                         gui.writeFile("default.txt", tostring(AZQWER))
                         if AZQWER == "AZERTY" then
-                            setKeysLOCAL("AZERTY","MIN")
+                            setKeysLOCAL("AZERTY","MIN","no")
                         else
-                            setKeysLOCAL("QWERTY","MIN")
+                            setKeysLOCAL("QWERTY","MIN","no")
                         end
-    
+
+
+                        
+
                         gui.setWindow(KEYBOARD)
+
+                        -- SHOW THE ICONS
+                        c_del = gui.image(KEYBOARD, "backspace.png", 265, 80, 45, 40)
+                        d_2 = gui.image(KEYBOARD, "lang.png", 55, 140, 25, 25)
+                        d_3 = gui.image(KEYBOARD, "space.png", 90, 130, 135, 40)
+                        d_fin = gui.image(KEYBOARD, "enter.png", 265, 130, 45, 40)
                         
                         
                         
@@ -480,7 +548,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -491,7 +559,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -502,7 +570,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -513,7 +581,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -524,7 +592,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -535,7 +603,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -546,7 +614,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -557,7 +625,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -568,7 +636,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -579,7 +647,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -590,7 +658,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -601,7 +669,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -612,7 +680,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -623,7 +691,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -634,7 +702,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -645,7 +713,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -656,7 +724,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -667,7 +735,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -678,7 +746,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -689,7 +757,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -700,7 +768,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -711,7 +779,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -722,7 +790,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -733,7 +801,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -744,7 +812,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -755,7 +823,7 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -772,19 +840,37 @@ function run()
                 OUTKeyboard = key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
     
             c_maj:onClick( function()
-                if typeMINMAJ == "MIN" then
-                    setKeysLOCAL(AZQWER,"MAJ")
-                    typeMINMAJ = "MAJ"
+
+                if specialKeys == "yes" then
+
+                    if typeMINMAJ == "MIN" then
+                        setKeysLOCAL(AZQWER,"MAJ","no")
+                        typeMINMAJ = "MAJ"
+                    else
+                        setKeysLOCAL(AZQWER,"MIN","no")
+                        typeMINMAJ = "MIN"
+                    end
+
                 else
-                    setKeysLOCAL(AZQWER,"MIN")
-                    typeMINMAJ = "MIN"
+
+                    local key = OUTKeyboard .."@"
+                
+                    OUTKeyboard = key
+                    OUT = OUTKeyboard
+                    if LIVEtext then
+                        LIVEtext_LABEL()
+                    end
+                    print(OUTKeyboard)
+
                 end
+
+                
             end)
         
             d_3:onClick( function()
@@ -793,7 +879,7 @@ function run()
                 OUTKeyboard = key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
@@ -804,13 +890,31 @@ function run()
                 OUTKeyboard = OUTKeyboard .. key
                 OUT = OUTKeyboard
                 if LIVEtext then
-                    LIVEtext_LABEL:setText(OUT)
+                    LIVEtext_LABEL()
                 end
                 print(OUTKeyboard)
             end)
     
             d_fin:onClick(function()
                 gui.setWindow(windowPrece)
+                valueDONEKEYBOARD()
+            end)
+
+            d_spe:onClick(function()
+                
+                if specialKeys == "yes" then
+                    setKeysLOCAL("none","MIN","yes")
+                    specialKeys = "no"
+                    print("SPECIALKEYS ----  : " .. tostring(specialKeys))
+                else
+
+                    setKeysLOCAL(AZQWER,"MIN","no")
+                    specialKeys = "yes"
+                    print("SPECIALKEYS ----  : " .. tostring(specialKeys))
+
+                end
+                
+                
             end)
     
         else
@@ -820,13 +924,21 @@ function run()
         
     end
 
+    
+    
     -- END PLUGIN 
+    
 
     button11:onClick(function()
-        DJKeyboard(windowHI,"SHOW")
         
-        print("KEYBOARD OUTPUT : " .. OUT)
+        DJKeyboard(windowHI,"SHOW", function()
+            print("KEYBOARD OUTPUT : " .. OUT)
+        end)
+        
+        
     end)
+
+    
     
 end
 
